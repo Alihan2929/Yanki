@@ -95,7 +95,8 @@ namespace Yankı
             int id = Convert.ToInt32(Session["id"]);
             SqlBaglanti.BaglantiKontrol();
 
-            SqlCommand komut = new SqlCommand("SELECT u.Username, u.ProfileImage,p.MediaUrl, p.CreatedAt, p.Content FROM Likes_db l INNER JOIN Posts_db p ON l.PostsID = p.id INNER JOIN Users_db u ON p.UserID = u.id WHERE l.UserID = @pid", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("SELECT u.Username, u.ProfileImage,p.MediaUrl, p.CreatedAt, p.Content FROM Likes_db l INNER JOIN Posts_db p ON l.PostsID = p.id INNER JOIN Users_db u ON p.UserID = u.id WHERE l.UserID = @pid AND " + Yardimci.GorebilirKosulu, SqlBaglanti.baglan);
+            komut.Parameters.AddWithValue("@ben", Convert.ToInt32(Session["id"]));
             komut.Parameters.AddWithValue("@pid", id);
 
             SqlDataReader dr =komut.ExecuteReader();
@@ -172,7 +173,8 @@ namespace Yankı
         {
             int id = Convert.ToInt32(Session["id"]);
             SqlBaglanti.BaglantiKontrol();
-            SqlCommand komut = new SqlCommand("SELECT p.CreatedAt,p.Content,p.MediaUrl,u.Username,u.ProfileImage FROM Posts_db p JOIN Reposts_db r ON p.id = r.PostID JOIN Users_db u ON u.id = p.UserID WHERE r.UserID = @pid", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("SELECT p.CreatedAt,p.Content,p.MediaUrl,u.Username,u.ProfileImage FROM Posts_db p JOIN Reposts_db r ON p.id = r.PostID JOIN Users_db u ON u.id = p.UserID WHERE r.UserID = @pid AND " + Yardimci.GorebilirKosulu, SqlBaglanti.baglan);
+            komut.Parameters.AddWithValue("@ben", Convert.ToInt32(Session["id"]));
             komut.Parameters.AddWithValue("@pid", id);
             SqlDataReader dr = komut.ExecuteReader();
             DataList4.DataSource = dr;

@@ -54,7 +54,8 @@ namespace Yankı
 
                 // 2. YANKI (GÖNDERİ) ARAMASI 
                 // Tablo isimlerin varsayılan olarak Posts_db ve Users_db üzerinden INNER JOIN ile bağlanır
-                SqlCommand komutPost = new SqlCommand("SELECT p.id,p.MediaUrl, p.Content, p.CreatedAt, u.Username, u.ProfileImage FROM Posts_db p INNER JOIN Users_db u ON p.UserID = u.id WHERE p.Content LIKE @pKelime ORDER BY p.CreatedAt DESC", SqlBaglanti.baglan);
+                SqlCommand komutPost = new SqlCommand("SELECT p.id,p.MediaUrl, p.Content, p.CreatedAt, u.Username, u.ProfileImage FROM Posts_db p INNER JOIN Users_db u ON p.UserID = u.id WHERE p.Content LIKE @pKelime AND " + Yardimci.GorebilirKosulu + " ORDER BY p.CreatedAt DESC", SqlBaglanti.baglan);
+                komutPost.Parameters.AddWithValue("@ben", Convert.ToInt32(Session["id"]));
                 komutPost.Parameters.AddWithValue("@pKelime", "%" + kelime + "%");
                 SqlDataAdapter daPost = new SqlDataAdapter(komutPost);
                 DataTable dtPost = new DataTable();

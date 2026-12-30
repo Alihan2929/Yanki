@@ -462,7 +462,7 @@
                     </div>
 
                     <a href="Profile.aspx" class="nav-item">👤 Profil</a>
-                    <a href="GirisYap.aspx" class="btn-logout">Çıkış</a>
+                    <asp:LinkButton ID="btnCikis" runat="server" CssClass="btn-logout" CausesValidation="false" OnClick="btnCikis_Click">Çıkış</asp:LinkButton>
                 </div>
             </div>
         </header>

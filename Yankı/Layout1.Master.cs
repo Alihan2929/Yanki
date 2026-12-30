@@ -65,11 +65,26 @@ namespace Yankı
             }
         }
 
+        protected void btnCikis_Click(object sender, EventArgs e)
+        {
+            Session.Clear();
+            Session.Abandon();
+
+            // Eski oturum kimliği tekrar kullanılmasın
+            HttpCookie cerez = new HttpCookie("ASP.NET_SessionId", "");
+            cerez.Expires = DateTime.Now.AddDays(-1);
+            cerez.HttpOnly = true;
+            Response.Cookies.Add(cerez);
+
+            Response.Redirect("GirisYap.aspx");
+        }
+
         protected void btnBildirimClick(object sender, EventArgs e)
         {
             int bildirimID = Convert.ToInt32(((Button)sender).CommandArgument);
             SqlBaglanti.BaglantiKontrol();
-            SqlCommand komut = new SqlCommand("UPDATE Notifications_db set IsRead = 1 where id = @pid", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("UPDATE Notifications_db set IsRead = 1 where id = @pid AND ReceiverID = @kullaniciID", SqlBaglanti.baglan);
+            komut.Parameters.AddWithValue("@kullaniciID", Convert.ToInt32(Session["id"]));
             komut.Parameters.AddWithValue("@pid", bildirimID);
             komut.ExecuteNonQuery();
             SqlBaglanti.baglan.Close();
@@ -83,7 +98,7 @@ namespace Yankı
             int kullaniciID = Convert.ToInt32(Session["id"]);
 
             SqlBaglanti.BaglantiKontrol();
-            SqlCommand komut = new SqlCommand("UPDATE Followers_db SET Status = 1 WHERE id = @pid; UPDATE Notifications_db SET IsRead = 1 WHERE ReceiverID = @kullaniciID AND SenderID = (SELECT Follower_ID FROM Followers_db WHERE id = @pid)", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("UPDATE Followers_db SET Status = 1 WHERE id = @pid AND Following_ID = @kullaniciID AND Status = 0; UPDATE Notifications_db SET IsRead = 1 WHERE ReceiverID = @kullaniciID AND SenderID = (SELECT Follower_ID FROM Followers_db WHERE id = @pid AND Following_ID = @kullaniciID)", SqlBaglanti.baglan);
             komut.Parameters.AddWithValue("@pid", id);
             komut.Parameters.AddWithValue("@kullaniciID", kullaniciID);
             komut.ExecuteNonQuery();
@@ -99,7 +114,7 @@ namespace Yankı
             int kullaniciID = Convert.ToInt32(Session["id"]);
 
             SqlBaglanti.BaglantiKontrol();
-            SqlCommand komut = new SqlCommand("UPDATE Followers_db set Status = 2 where id = @pid; UPDATE Notifications_db SET IsRead = 1 WHERE ReceiverID = @kullaniciID AND SenderID = (SELECT Follower_ID FROM Followers_db WHERE id = @pid)", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("UPDATE Followers_db set Status = 2 where id = @pid AND Following_ID = @kullaniciID AND Status = 0; UPDATE Notifications_db SET IsRead = 1 WHERE ReceiverID = @kullaniciID AND SenderID = (SELECT Follower_ID FROM Followers_db WHERE id = @pid AND Following_ID = @kullaniciID)", SqlBaglanti.baglan);
             komut.Parameters.AddWithValue("@pid", id);
             komut.Parameters.AddWithValue("@kullaniciID", kullaniciID);
             komut.ExecuteNonQuery();

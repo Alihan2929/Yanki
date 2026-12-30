@@ -6,6 +6,13 @@ namespace Yankı
 {
     public static class Yardimci
     {
+        /// <summary>
+        /// Gizli hesapların gönderilerini yalnızca sahibi ve onaylı takipçileri görür.
+        /// Sorguda Users_db tablosu "u" adıyla, giriş yapan kullanıcı "@ben" ile verilmelidir.
+        /// </summary>
+        public const string GorebilirKosulu =
+            "(u.IsPrivate = 0 OR u.id = @ben OR EXISTS (SELECT 1 FROM Followers_db g WHERE g.Follower_ID = @ben AND g.Following_ID = u.id AND g.Status = 1))";
+
         private static readonly string[] IzinliUzantilar = { ".png", ".jpg", ".jpeg" };
         private const int MaksBoyutBayt = 5 * 1024 * 1024; // 5 MB
 

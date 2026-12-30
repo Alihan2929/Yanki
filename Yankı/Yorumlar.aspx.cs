@@ -18,12 +18,30 @@ namespace Yankı
                 return;
             }
 
+            int postId;
+            int.TryParse(Request.QueryString["postId"], out postId);
+            if (!GonderiGorulebilir(postId))
+            {
+                Response.Redirect("AnaSayfa.aspx");
+                return;
+            }
+
             if (!IsPostBack)
             {
                 PostuGetir();
                 YorumlariGetir();
             }
         }
+        // Gönderi yoksa veya gizli bir hesaba aitse false döner
+        bool GonderiGorulebilir(int postId)
+        {
+            SqlBaglanti.BaglantiKontrol();
+            SqlCommand komut = new SqlCommand("SELECT COUNT(*) FROM Posts_db p JOIN Users_db u ON p.UserID = u.id WHERE p.id = @pid AND " + Yardimci.GorebilirKosulu, SqlBaglanti.baglan);
+            komut.Parameters.AddWithValue("@pid", postId);
+            komut.Parameters.AddWithValue("@ben", Convert.ToInt32(Session["id"]));
+            return Convert.ToInt32(komut.ExecuteScalar()) > 0;
+        }
+
         void PostuGetir()
         {
             SqlBaglanti.BaglantiKontrol();

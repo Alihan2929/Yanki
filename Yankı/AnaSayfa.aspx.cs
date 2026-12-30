@@ -90,7 +90,8 @@ namespace Yankı
             SqlBaglanti.BaglantiKontrol();
 
             
-            SqlCommand komut = new SqlCommand("SELECT p.id, u.Username, u.ProfileImage, p.Content,p.id as PostID, p.CreatedAt,p.MediaUrl,(SELECT COUNT(*) FROM Comments_db where PostID=p.id) as YorumSayisi,(SELECT COUNT(*) FROM Reposts_db where PostID = p.id) as RepostSayisi, (SELECT COUNT(*) FROM Likes_db WHERE PostsID = p.id) AS BegeniSayisi FROM Posts_db p JOIN Users_db u ON p.UserId = u.id WHERE p.Visibility = 1 ORDER BY p.CreatedAt DESC", SqlBaglanti.baglan);
+            SqlCommand komut = new SqlCommand("SELECT p.id, u.Username, u.ProfileImage, p.Content,p.id as PostID, p.CreatedAt,p.MediaUrl,(SELECT COUNT(*) FROM Comments_db where PostID=p.id) as YorumSayisi,(SELECT COUNT(*) FROM Reposts_db where PostID = p.id) as RepostSayisi, (SELECT COUNT(*) FROM Likes_db WHERE PostsID = p.id) AS BegeniSayisi FROM Posts_db p JOIN Users_db u ON p.UserId = u.id WHERE p.Visibility = 1 AND " + Yardimci.GorebilirKosulu + " ORDER BY p.CreatedAt DESC", SqlBaglanti.baglan);
+            komut.Parameters.AddWithValue("@ben", Convert.ToInt32(Session["id"]));
 
             SqlDataReader dr = komut.ExecuteReader();
             DataList2.DataSource = dr;
