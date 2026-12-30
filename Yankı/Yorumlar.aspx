@@ -149,18 +149,18 @@
         <asp:DataList ID="DataList1" runat="server" RepeatLayout="Flow" Width="100%">
             <ItemTemplate>
                 <div class="main-post-card">
-                    <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                    <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
 
                     <div class="post-content-area">
                         <div class="post-header">
-                            <span class="post-name"><%# Eval("Username") %></span>
-                            <span class="post-meta">@<%# Eval("Username") %> • 
-                                <asp:Label ID="Label7" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                            <span class="post-name"><%#: Eval("Username") %></span>
+                            <span class="post-meta">@<%#: Eval("Username") %> • 
+                                <asp:Label ID="Label7" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                             </span>
                         </div>
 
                         <div class="post-text">
-                            <asp:Label ID="Label9" runat="server" Text='<%# Eval("Content") %>'></asp:Label>
+                            <asp:Label ID="Label9" runat="server" Text='<%#: Eval("Content") %>'></asp:Label>
                         </div>
 
                         <!-- Medya Görseli -->
@@ -173,7 +173,7 @@
 
         <!-- 2. YORUM YAPMA KUTUSU -->
         <div class="comment-create-box">
-            <asp:TextBox ID="txtYorum" runat="server" CssClass="txt-comment-input" TextMode="MultiLine" Rows="2" placeholder="Yanıtını gönder..."></asp:TextBox>
+            <asp:TextBox ID="txtYorum" runat="server" CssClass="txt-comment-input" TextMode="MultiLine" Rows="2" maxlength="150" placeholder="Yanıtını gönder..."></asp:TextBox>
             <div class="comment-submit-row">
                 <!-- OnClick eklendi -->
                 <asp:Button ID="btnYorumGonder" runat="server" Text="Yanıtla" CssClass="btn-comment-reply" OnClick="YorumGonder_Click" />
@@ -187,16 +187,16 @@
         <asp:DataList ID="DataList2" runat="server" RepeatLayout="Flow" Width="100%">
             <ItemTemplate>
                 <div class="comment-item" style="margin-bottom: 12px;">
-                    <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                    <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
 
                     <div class="post-content-area">
                         <div class="post-header">
-                            <span class="post-name"><%# Eval("Username") %></span>
-                            <span class="post-meta">@<%# Eval("Username") %> • <%# Eval("CreatedAt") %></span>
+                            <span class="post-name"><%#: Eval("Username") %></span>
+                            <span class="post-meta">@<%#: Eval("Username") %> • <%#: Eval("CreatedAt") %></span>
                         </div>
 
                         <div class="post-text" style="margin-bottom: 0;">
-                            <%# Eval("Content") %>
+                            <%#: Eval("Content") %>
                         </div>
                     </div>
                 </div>

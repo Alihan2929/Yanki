@@ -277,13 +277,13 @@
                         CommandArgument='<%# Eval("KarsıID") %>'
                         OnClick="SohbetSec_Click">
                         <img
-                            src='<%# Eval("ProfileImage") %>'
+                            src='<%#: Eval("ProfileImage") %>'
                             class="conv-avatar"
                             alt="Avatar"
                             onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
                         <div class="conv-info">
                             <span class="conv-username">
-                                <%# Eval("Username") %>
+                                <%#: Eval("Username") %>
                             </span>
                             <span class="conv-last-msg">
                                 Sohbeti görüntüle...
@@ -311,7 +311,7 @@
                 CssClass="message-list">
                 <ItemTemplate>
                     <div class='message-bubble <%# Eval("SenderID").ToString() == Session["id"].ToString() ? "outgoing" : "incoming" %>'>
-                        <%# Eval("Message") %>
+                        <%#: Eval("Message") %>
                     </div>
                 </ItemTemplate>
             </asp:DataList>

@@ -187,15 +187,15 @@
             <ItemTemplate>
                 <div class="search-item">
                     <div class="user-info">
-                        <img src='<%# Eval("ProfileImage") %>' class="user-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
+                        <img src='<%#: Eval("ProfileImage") %>' class="user-avatar" alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
                         <div class="user-details">
-                            <a href='<%# "Profile.aspx?username=" + Eval("Username") %>' class="user-name">
-                                <%# Eval("Username") %>
+                            <a href='<%# "UserProfile.aspx?u=" + HttpUtility.UrlEncode(Eval("Username").ToString()) %>' class="user-name">
+                                <%#: Eval("Username") %>
                             </a>
-                            <span class="user-handle">@<%# Eval("Username") %></span>
+                            <span class="user-handle">@<%#: Eval("Username") %></span>
                         </div>
                     </div>
-                    <a href='<%# "Profile.aspx?username=" + Eval("Username") %>' class="btn-view-profile">Profili Gör</a>
+                    <a href='<%# "UserProfile.aspx?u=" + HttpUtility.UrlEncode(Eval("Username").ToString()) %>' class="btn-view-profile">Profili Gör</a>
                 </div>
             </ItemTemplate>
         </asp:DataList>
@@ -207,16 +207,16 @@
         <asp:DataList ID="dlYankiSonuclari" runat="server" RepeatLayout="Flow" Width="100%">
             <ItemTemplate>
                 <div class="feed-post">
-                    <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                    <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                     <div class="post-content-area">
                         <div class="post-header">
-                            <span class="post-name"><%# Eval("Username") %></span>
-                            <span class="post-meta">@<%# Eval("Username") %> • 
-                                <asp:Label ID="Label3" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                            <span class="post-name"><%#: Eval("Username") %></span>
+                            <span class="post-meta">@<%#: Eval("Username") %> • 
+                                <asp:Label ID="Label3" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                             </span>
                         </div>
                         <div class="post-text">
-                            <%# Eval("Content") %>
+                            <%#: Eval("Content") %>
                         </div>
 
                         <!-- Arama Sonucu İçindeki Medya Görseli -->

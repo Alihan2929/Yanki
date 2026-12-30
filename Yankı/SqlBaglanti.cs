@@ -8,9 +8,28 @@ namespace Yankı
 {
     public class SqlBaglanti
     {
-        // Bağlantı bilgisi artık Web.config içindeki "YankiDB" kaydından okunuyor
-        public static SqlConnection baglan = new SqlConnection(
-            System.Configuration.ConfigurationManager.ConnectionStrings["YankiDB"].ConnectionString);
+        private const string Anahtar = "YankiDB_Baglanti";
+
+        // Her HTTP isteği kendi bağlantısını kullanır; istek bitince bağlantı otomatik kapatılır.
+        // Bağlantı bilgisi Web.config içindeki "YankiDB" kaydından okunur.
+        public static SqlConnection baglan
+        {
+            get
+            {
+                HttpContext istek = HttpContext.Current;
+                SqlConnection baglanti = (SqlConnection)istek.Items[Anahtar];
+
+                if (baglanti == null)
+                {
+                    baglanti = new SqlConnection(
+                        System.Configuration.ConfigurationManager.ConnectionStrings["YankiDB"].ConnectionString);
+                    istek.Items[Anahtar] = baglanti;
+                    istek.DisposeOnPipelineCompleted(baglanti);
+                }
+
+                return baglanti;
+            }
+        }
 
         public static void BaglantiKontrol()
         {

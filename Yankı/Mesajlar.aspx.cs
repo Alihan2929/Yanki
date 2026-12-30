@@ -12,12 +12,26 @@ namespace Yankı
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("GirisYap.aspx");
+                return;
+            }
+
             if (!IsPostBack)
             {
                 KisileriGetir();
                 MesajlarıGoster();
             }
         }
+        // Adresteki "to" değeri yoksa veya geçersizse 0 döner
+        int SeciliKullanici()
+        {
+            int id;
+            int.TryParse(Request.QueryString["to"], out id);
+            return id;
+        }
+
         void KisileriGetir()
         {
             int id = Convert.ToInt32(Session["id"]);
@@ -33,8 +47,13 @@ namespace Yankı
         protected void MesajGonder_Click(object sender, EventArgs e)
         {
             int id = Convert.ToInt32(Session["id"]);
-            int secilenKullaniciID = Convert.ToInt32(Request.QueryString["to"]);
-            string mesaj = txtMesajGonder.Text;
+            int secilenKullaniciID = SeciliKullanici();
+            string mesaj = txtMesajGonder.Text.Trim();
+
+            // Sohbet seçilmediyse veya mesaj boşsa kaydetme
+            if (secilenKullaniciID == 0 || mesaj == "")
+                return;
+
             SqlBaglanti.BaglantiKontrol();
             SqlCommand komut = new SqlCommand("INSERT INTO Messages_db(SenderID,ReceiverID,Message,CreatedAt) VALUES(@psenderid,@preceiverid,@pmessage,@pcreatedat)",SqlBaglanti.baglan);
             komut.Parameters.AddWithValue("@psenderid",id);
@@ -43,6 +62,7 @@ namespace Yankı
             komut.Parameters.AddWithValue("@pcreatedat",DateTime.Now);
             komut.ExecuteNonQuery();
             SqlBaglanti.baglan.Close();
+            txtMesajGonder.Text = "";
             MesajlarıGoster();
         }
         protected void SohbetSec_Click(object sender, EventArgs e)
@@ -54,8 +74,8 @@ namespace Yankı
         {
             SqlBaglanti.BaglantiKontrol();
             int id = Convert.ToInt32(Session["id"]);
-            int id2 = Convert.ToInt32(Request.QueryString["to"]);
-            SqlCommand komut = new SqlCommand("SELECT u.ProfileImage,u.Username,m.Message,m.ReceiverID,m.SenderID FROM Users_db u JOIN Messages_db m ON u.id = m.SenderID WHERE (u.id = @pid AND m.ReceiverID = @pid2) OR (u.id = @pid2 AND m.ReceiverID = @pid) ", SqlBaglanti.baglan);
+            int id2 = SeciliKullanici();
+            SqlCommand komut = new SqlCommand("SELECT u.ProfileImage,u.Username,m.Message,m.ReceiverID,m.SenderID FROM Users_db u JOIN Messages_db m ON u.id = m.SenderID WHERE (u.id = @pid AND m.ReceiverID = @pid2) OR (u.id = @pid2 AND m.ReceiverID = @pid) ORDER BY m.CreatedAt, m.id", SqlBaglanti.baglan);
             komut.Parameters.AddWithValue("@pid",id);
             komut.Parameters.AddWithValue("@pid2", id2);
             SqlDataReader dr = komut.ExecuteReader();

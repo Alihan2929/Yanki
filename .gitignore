@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Kullanıcıların yüklediği resimler
+Yankı/Images/*
+!Yankı/Images/.gitkeep

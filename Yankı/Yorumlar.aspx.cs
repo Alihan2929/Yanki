@@ -12,6 +12,12 @@ namespace Yankı
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("GirisYap.aspx");
+                return;
+            }
+
             if (!IsPostBack)
             {
                 PostuGetir();
@@ -51,7 +57,12 @@ namespace Yankı
         {
             int id = Convert.ToInt32(Session["id"]);
             int postid = Convert.ToInt32(Request.QueryString["postID"]);
-            string content = txtYorum.Text;
+            string content = txtYorum.Text.Trim();
+
+            // Comments_db.Content en fazla 150 karakter kabul eder
+            if (content == "" || content.Length > 150)
+                return;
+
             SqlBaglanti.BaglantiKontrol();
             SqlCommand komut = new SqlCommand("INSERT INTO Comments_db(UserID,PostID,Content,CreatedAt,CommentType) VALUES(@pid,@ppostid,@pcontent,@pcreatedat,@pcommenttype) ",SqlBaglanti.baglan);
             komut.Parameters.AddWithValue("@pid",id);

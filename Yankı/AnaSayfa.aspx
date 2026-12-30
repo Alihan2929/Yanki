@@ -577,14 +577,14 @@
 
             <asp:DataList ID="DataList1" runat="server" RepeatLayout="Flow" CssClass="user-list">
                 <ItemTemplate>
-                    <div class="user-card" onclick="goToProfile('<%# Eval("Username") %>', event);">
+                    <div class="user-card" onclick="goToProfile('<%#: HttpUtility.JavaScriptStringEncode(Eval("Username").ToString()) %>', event);">
                         <div class="avatar-container">
-                            <img src='<%# Eval("ProfileImage") %>' alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
+                            <img src='<%#: Eval("ProfileImage") %>' alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
                         </div>
-                        <asp:Label ID="Label1" runat="server" Text='<%# Eval("Username") %>' CssClass="username-lbl"></asp:Label>
-                        <span class="user-handle">@<%# Eval("Username") %></span>
+                        <asp:Label ID="Label1" runat="server" Text='<%#: Eval("Username") %>' CssClass="username-lbl"></asp:Label>
+                        <span class="user-handle">@<%#: Eval("Username") %></span>
 
-                        <asp:Label ID="Label2" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                        <asp:Label ID="Label2" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
                         <asp:Button ID="Button1" runat="server" CssClass="btn-action" Text="Takip Et" CommandArgument='<%# Eval("id") %>' OnClick="Button1_Click" />
                     </div>
                 </ItemTemplate>
@@ -595,53 +595,53 @@
         <div class="feed-list-container">
             <asp:DataList ID="DataList2" runat="server" RepeatLayout="Flow">
                 <ItemTemplate>
-                    <div class="feed-post" onclick="goToDetail('<%# Eval("id") %>', event);">
+                    <div class="feed-post" onclick="goToDetail('<%#: Eval("id") %>', event);">
 
                         <!-- Profil Fotoğrafı Tıklaması -->
-                        <img src='<%# Eval("ProfileImage") %>' class="user-avatar-small" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" onclick="goToProfile('<%# Eval("Username") %>', event);" />
+                        <img src='<%#: Eval("ProfileImage") %>' class="user-avatar-small" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" onclick="goToProfile('<%#: HttpUtility.JavaScriptStringEncode(Eval("Username").ToString()) %>', event);" />
 
                         <div class="post-content-area">
 
                             <div class="post-header">
                                 <!-- İsme Tıklayınca UserProfile Açılır -->
-                                <span class="post-name-wrapper" onclick="goToProfile('<%# Eval("Username") %>', event);">
-                                    <asp:Label ID="Label3" runat="server" Text='<%# Eval("Username") %>' CssClass="post-name"></asp:Label>
+                                <span class="post-name-wrapper" onclick="goToProfile('<%#: HttpUtility.JavaScriptStringEncode(Eval("Username").ToString()) %>', event);">
+                                    <asp:Label ID="Label3" runat="server" Text='<%#: Eval("Username") %>' CssClass="post-name"></asp:Label>
                                 </span>
                                 
-                                <span class="post-meta">@<%# Eval("Username") %> • 
-                                    <asp:Label ID="Label5" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                                <span class="post-meta">@<%#: Eval("Username") %> • 
+                                    <asp:Label ID="Label5" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                                 </span>
                             </div>
 
                             <div class="post-text">
-                                <asp:Label ID="Label4" runat="server" Text='<%# Eval("Content") %>'></asp:Label>
+                                <asp:Label ID="Label4" runat="server" Text='<%#: Eval("Content") %>'></asp:Label>
                             </div>
 
                             <!-- Gönderide Medya Varsa Görseli Gösterir (Tıklandığında Büyütür) -->
                             <asp:Image ID="imgPost" runat="server" ImageUrl='<%# Eval("MediaUrl") %>' CssClass="post-media-image" Visible='<%# !string.IsNullOrEmpty(Eval("MediaUrl") as string) %>' onclick="openImageModal(this.src, event);" />
 
-                            <asp:Label ID="Label6" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                            <asp:Label ID="Label6" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
 
                             <div class="post-interaction">
                                 <!-- Yorum Butonu -->
                                 <button type="button" class="interaction-tab-btn" onclick="toggleCommentBox(this); event.stopPropagation();">
-                                    💬 <%# Eval("YorumSayisi") %>
+                                    💬 <%#: Eval("YorumSayisi") %>
                                 </button>
                                 
                                 <!-- Repost / Retweet Butonu -->
                                 <asp:LinkButton ID="btnRetweet" runat="server" CssClass="interaction-tab-btn retweet" CommandName="retweet" CommandArgument='<%# Eval("id") %>' OnClick="btnRepost_Click">
-                                    🔁 <%# Eval("RepostSayisi") %>
+                                    🔁 <%#: Eval("RepostSayisi") %>
                                 </asp:LinkButton>
                                 
                                 <!-- Beğeni Butonu -->
                                 <asp:LinkButton ID="btnLike" runat="server" CssClass="interaction-tab-btn like" CommandName="like" OnClick="btnLike_Click" CommandArgument='<%# Eval("id") %>'>
-                                    ❤️ <%# Eval("BegeniSayisi") %>
+                                    ❤️ <%#: Eval("BegeniSayisi") %>
                                 </asp:LinkButton>
                             </div>
 
                             <!-- AÇILIR YORUM YAPMA ALANI -->
                             <div class="comment-box-container" onclick="event.stopPropagation();">
-                                <asp:TextBox ID="txtYorumYap" runat="server" CssClass="txt-comment" TextMode="MultiLine" Rows="2" placeholder="Yankını yanıtla..."></asp:TextBox>
+                                <asp:TextBox ID="txtYorumYap" runat="server" CssClass="txt-comment" TextMode="MultiLine" Rows="2" maxlength="150" placeholder="Yankını yanıtla..."></asp:TextBox>
                                 <div class="comment-actions">
                                     <asp:Button ID="btnYorumGonder" runat="server" Text="Yanıtla" CssClass="btn-comment-submit" CommandArgument='<%# Eval("id") %>' OnClick="YorumYap_Click" />
                                 </div>

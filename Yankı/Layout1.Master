@@ -427,7 +427,7 @@
                             <!-- BİLDİRİM SAYACI DATALIST'İ -->
                             <asp:DataList ID="DataListSayac" runat="server" RepeatLayout="Flow">
                                 <ItemTemplate>
-                                    <span class="notification-badge"><%# Eval("Sayi") %></span>
+                                    <span class="notification-badge"><%#: Eval("Sayi") %></span>
                                 </ItemTemplate>
                             </asp:DataList>
                         </a>
@@ -438,14 +438,14 @@
                             <asp:DataList ID="DataList1" runat="server" RepeatLayout="Flow" Width="100%">
                                 <ItemTemplate>
                                     <div class="notification-item">
-                                        <img src='<%# Eval("ProfileImage") %>' class="noti-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
+                                        <img src='<%#: Eval("ProfileImage") %>' class="noti-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
                                         
                                         <div class="noti-content">
-                                            <asp:Label ID="Label1" runat="server" Text='<%# Eval("Username") %>' CssClass="noti-username"></asp:Label>
-                                            <asp:Label ID="Label4" runat="server" Text='<%# Eval("Message") %>'></asp:Label>
+                                            <asp:Label ID="Label1" runat="server" Text='<%#: Eval("Username") %>' CssClass="noti-username"></asp:Label>
+                                            <asp:Label ID="Label4" runat="server" Text='<%#: Eval("Message") %>'></asp:Label>
                                             
                                             <span class="noti-time">
-                                                <asp:Label ID="Label3" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                                                <asp:Label ID="Label3" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                                             </span>
                                             
                                             <div class="noti-actions">
@@ -453,7 +453,7 @@
                                                 <asp:Button ID="Button1" runat="server" Text="Reddet" CssClass="btn-reject" CommandArgument='<%# Eval("FollowID") %>' OnClick="IstekReddetClick" />
                                             </div>
                                             
-                                            <asp:Label ID="Label2" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                                            <asp:Label ID="Label2" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
                                         </div>
                                     </div>
                                 </ItemTemplate>

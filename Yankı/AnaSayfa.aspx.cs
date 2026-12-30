@@ -67,7 +67,7 @@ namespace Yankı
             SqlCommand komut = new SqlCommand("INSERT INTO Posts_db (UserID, Content, MediaUrl, CreatedAt, UpdatedAt, PostType, Visibility, IsDeleted) VALUES (@pid, @pcontent, @pmedia, @pcreadetat, @pupdateat, @pposttype, @pvisibility, @pisdeleted)", SqlBaglanti.baglan);
 
             komut.Parameters.AddWithValue("@pid", kullaniciID);
-            komut.Parameters.AddWithValue("@pcontent", string.IsNullOrEmpty(gonderi) ? (object)DBNull.Value : gonderi);
+            komut.Parameters.AddWithValue("@pcontent", gonderi);
 
             komut.Parameters.AddWithValue("@pmedia", string.IsNullOrEmpty(media) ? (object)DBNull.Value : media);
 
@@ -181,7 +181,7 @@ namespace Yankı
             if (txtYorum == null) return;
 
             string yorumText = txtYorum.Text.Trim();
-            if (string.IsNullOrEmpty(yorumText)) return;
+            if (string.IsNullOrEmpty(yorumText) || yorumText.Length > 150) return;
 
             int kullaniciID = Convert.ToInt32(Session["id"]);
             int postid = Convert.ToInt32(btn.CommandArgument);

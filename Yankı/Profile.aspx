@@ -465,23 +465,23 @@
                         <a href="Ayarlar.aspx" class="btn-settings">Ayarlar</a>
 
                         <div class="profile-avatar-container">
-                            <img src='<%# Eval("ProfileImage") %>' alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
+                            <img src='<%#: Eval("ProfileImage") %>' alt="Profil" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de'" />
                         </div>
 
                         <div class="profile-text">
-                            <asp:Label ID="Label6" runat="server" Text='<%# Eval("Username") %>' CssClass="profile-name"></asp:Label>
-                            <div class="profile-handle">@<%# Eval("Username") %></div>
+                            <asp:Label ID="Label6" runat="server" Text='<%#: Eval("Username") %>' CssClass="profile-name"></asp:Label>
+                            <div class="profile-handle">@<%#: Eval("Username") %></div>
                             
                             <!-- Biyografi Alanı -->
                             <div class="profile-bio">
-                                <asp:Label ID="LabelBio" runat="server" Text='<%# Eval("Bio") %>'></asp:Label>
+                                <asp:Label ID="LabelBio" runat="server" Text='<%#: Eval("Bio") %>'></asp:Label>
                             </div>
 
                             <div class="profile-stats">
                                 <!-- Takip Edilenler Butonu -->
                                 <asp:LinkButton ID="btnTakipEdilen" runat="server" CssClass="stat-btn" OnClick="TakipEdilenler_Click" OnClientClick="toggleDropdown('following-dropdown'); return false;">
                                     <span class="stat-value">
-                                        <asp:Label ID="Label8" runat="server" Text='<%# Eval("TakipEdilenSayisi") %>'></asp:Label>
+                                        <asp:Label ID="Label8" runat="server" Text='<%#: Eval("TakipEdilenSayisi") %>'></asp:Label>
                                     </span>
                                     Takip Edilen
                                 </asp:LinkButton>
@@ -489,13 +489,13 @@
                                 <!-- Takipçiler Butonu -->
                                 <asp:LinkButton ID="btnTakipciler" runat="server" CssClass="stat-btn" OnClick="Takipcilerim_Click" OnClientClick="toggleDropdown('followers-dropdown'); return false;">
                                     <span class="stat-value">
-                                        <asp:Label ID="Label7" runat="server" Text='<%# Eval("TakipciSayisi") %>'></asp:Label>
+                                        <asp:Label ID="Label7" runat="server" Text='<%#: Eval("TakipciSayisi") %>'></asp:Label>
                                     </span>
                                     Takipçi
                                 </asp:LinkButton>
                             </div>
                         </div>
-                        <asp:Label ID="Label5" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                        <asp:Label ID="Label5" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
                     </div>
 
                     <!-- PROFİL SEKMELERİ -->
@@ -523,10 +523,10 @@
                         <ItemTemplate>
                             <div class="follow-item">
                                 <div class="follow-user-info">
-                                    <img src='<%# Eval("ProfileImage") %>' class="follow-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                                    <img src='<%#: Eval("ProfileImage") %>' class="follow-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                                     <div class="follow-names">
-                                        <span class="follow-username"><%# Eval("Username") %></span>
-                                        <span class="follow-handle">@<%# Eval("Username") %></span>
+                                        <span class="follow-username"><%#: Eval("Username") %></span>
+                                        <span class="follow-handle">@<%#: Eval("Username") %></span>
                                     </div>
                                 </div>
                             </div>
@@ -548,10 +548,10 @@
                         <ItemTemplate>
                             <div class="follow-item">
                                 <div class="follow-user-info">
-                                    <img src='<%# Eval("ProfileImage") %>' class="follow-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                                    <img src='<%#: Eval("ProfileImage") %>' class="follow-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                                     <div class="follow-names">
-                                        <span class="follow-username"><%# Eval("Username") %></span>
-                                        <span class="follow-handle">@<%# Eval("Username") %></span>
+                                        <span class="follow-username"><%#: Eval("Username") %></span>
+                                        <span class="follow-handle">@<%#: Eval("Username") %></span>
                                     </div>
                                 </div>
                             </div>
@@ -568,20 +568,20 @@
             <asp:DataList ID="DataList1" runat="server" RepeatLayout="Flow">
                 <ItemTemplate>
                     <div class="feed-post">
-                        <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                        <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                         
                         <div class="post-content-area">
                             <div class="post-header">
-                                <asp:Label ID="Label9" runat="server" Text='<%# Eval("Username") %>' CssClass="post-name"></asp:Label>
+                                <asp:Label ID="Label9" runat="server" Text='<%#: Eval("Username") %>' CssClass="post-name"></asp:Label>
                                 <span class="post-meta">
-                                    @<%# Eval("Username") %> • 
-                                    <asp:Label ID="Label11" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                                    @<%#: Eval("Username") %> • 
+                                    <asp:Label ID="Label11" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                                 </span>
                             </div>
 
                             <div class="view-mode">
                                 <div class="post-text">
-                                    <asp:Label ID="Label10" runat="server" Text='<%# Eval("Content") %>'></asp:Label>
+                                    <asp:Label ID="Label10" runat="server" Text='<%#: Eval("Content") %>'></asp:Label>
                                 </div>
 
                                 <asp:Image ID="imgPostProfile" runat="server" ImageUrl='<%# Eval("MediaUrl") %>' CssClass="post-media-image" Visible='<%# !string.IsNullOrEmpty(Eval("MediaUrl") as string) %>' />
@@ -607,7 +607,7 @@
                                 </div>
                             </div>
                         </div>
-                        <asp:Label ID="Label1" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                        <asp:Label ID="Label1" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
                     </div>
                 </ItemTemplate>
             </asp:DataList>
@@ -616,19 +616,19 @@
             <asp:DataList ID="DataList3" runat="server" RepeatLayout="Flow">
                 <ItemTemplate>
                     <div class="feed-post">
-                        <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                        <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                         
                         <div class="post-content-area">
                             <div class="post-header">
-                                <asp:Label ID="Label15" runat="server" Text='<%# Eval("Username") %>' CssClass="post-name"></asp:Label>
+                                <asp:Label ID="Label15" runat="server" Text='<%#: Eval("Username") %>' CssClass="post-name"></asp:Label>
                                 <span class="post-meta">
-                                    @<%# Eval("Username") %> • 
-                                    <asp:Label ID="Label14" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                                    @<%#: Eval("Username") %> • 
+                                    <asp:Label ID="Label14" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                                 </span>
                             </div>
 
                             <div class="post-text">
-                                <asp:Label ID="Label13" runat="server" Text='<%# Eval("Content") %>'></asp:Label>
+                                <asp:Label ID="Label13" runat="server" Text='<%#: Eval("Content") %>'></asp:Label>
                             </div>
 
                             <asp:Image ID="imgPostLiked" runat="server" ImageUrl='<%# Eval("MediaUrl") %>' CssClass="post-media-image" Visible='<%# !string.IsNullOrEmpty(Eval("MediaUrl") as string) %>' />
@@ -640,7 +640,7 @@
                                 <div class="interaction-btn">📊 0</div>
                             </div>
                         </div>
-                        <asp:Label ID="Label12" runat="server" Text='<%# Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
+                        <asp:Label ID="Label12" runat="server" Text='<%#: Eval("ProfileImage") %>' CssClass="hidden-lbl"></asp:Label>
                     </div>
                 </ItemTemplate>
             </asp:DataList>
@@ -649,19 +649,19 @@
             <asp:DataList ID="DataList4" runat="server" RepeatLayout="Flow">
                 <ItemTemplate>
                     <div class="feed-post">
-                        <img src='<%# Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
+                        <img src='<%#: Eval("ProfileImage") %>' class="post-avatar" alt="Avatar" onerror="this.src='https://ui-avatars.com/api/?name=User&background=cfd9de&color=fff'" />
                         
                         <div class="post-content-area">
                             <div class="post-header">
-                                <asp:Label ID="LabelName" runat="server" Text='<%# Eval("Username") %>' CssClass="post-name"></asp:Label>
+                                <asp:Label ID="LabelName" runat="server" Text='<%#: Eval("Username") %>' CssClass="post-name"></asp:Label>
                                 <span class="post-meta">
-                                    @<%# Eval("Username") %> • 
-                                    <asp:Label ID="LabelDate" runat="server" Text='<%# Eval("CreatedAt") %>'></asp:Label>
+                                    @<%#: Eval("Username") %> • 
+                                    <asp:Label ID="LabelDate" runat="server" Text='<%#: Eval("CreatedAt") %>'></asp:Label>
                                 </span>
                             </div>
 
                             <div class="post-text">
-                                <asp:Label ID="LabelContent" runat="server" Text='<%# Eval("Content") %>'></asp:Label>
+                                <asp:Label ID="LabelContent" runat="server" Text='<%#: Eval("Content") %>'></asp:Label>
                             </div>
 
                             <asp:Image ID="imgPostRepost" runat="server" ImageUrl='<%# Eval("MediaUrl") %>' CssClass="post-media-image" Visible='<%# !string.IsNullOrEmpty(Eval("MediaUrl") as string) %>' />
